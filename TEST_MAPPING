@@ -12,7 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 {
-  "sdv_core_services_presubmit": [],
+  "sdv_core_services_presubmit": [
+    {
+      "name": "sdv_core_core_services_unit_skeleton_lib_test"
+    },
+    {
+      "name": "sdv_core_core_services_unit_skeleton_test"
+    }
+  ],
   // Since the list of tests is empty the CI config is disabled.
   // Please enable the CI config if you want to run the tests in this list.
   //  request PDEIO to enable it: go/sdv-engprod-intake
