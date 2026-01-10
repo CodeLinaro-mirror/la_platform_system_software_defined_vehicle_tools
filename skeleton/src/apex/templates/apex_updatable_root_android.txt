@@ -1,0 +1,6 @@
+    apex_available: [
+        // Name of our apex, see apex/Android.bp
+        "${PACKAGE}",
+    ],
+    // You have to define it with updatable apex
+    min_sdk_version: "version",
