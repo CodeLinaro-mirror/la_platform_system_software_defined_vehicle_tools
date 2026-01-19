@@ -14,11 +14,9 @@
  * limitations under the License.
  */
 
-//! Retrieves and stores local vsock cid as a system property with the specified name or just
-//! prints it to stdout if no system property is specified.
+//! Retrieves the local vsock cid and prints it to stdout.
 
 use anyhow::{Context, Result};
-use rustutils::android::system_properties;
 
 fn main() -> Result<()> {
     // Using the alternate form (#) to ensure anyhow errors are printed with their cause in the
@@ -28,12 +26,6 @@ fn main() -> Result<()> {
 
 fn run() -> Result<()> {
     let cid = vsock::get_local_cid().context("Unable to retrieve local vsock CID")?;
-    if let Some(property_name) = std::env::args().nth(1) {
-        system_properties::write(&property_name, &cid.to_string())
-            .with_context(|| format!("Unable to set system property {property_name}"))?;
-        log::debug!("Local vsock CID {cid} has been stored into {property_name}");
-    } else {
-        println!("{cid}");
-    }
+    println!("{cid}");
     Ok(())
 }
