@@ -21,6 +21,12 @@
     },
     {
       "name": "sdv_core_tools_unit_vhal_json_generator_test"
+    },
+    {
+      "name": "vvmconfig_generator_tests"
+    },
+    {
+      "name": "test_uds_certs_generator_tests"
     }
   ],
   // Since the list of tests is empty the CI config is disabled.
