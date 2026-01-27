@@ -1,3 +1,0 @@
-    updatable: true,
-    // You have to define it with updatable:true
-    min_sdk_version: "version",
