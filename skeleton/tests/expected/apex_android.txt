@@ -1,0 +1,37 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+apex {
+    name: "apex_non_updatable.android.sdv.samples.adc",
+    manifest: "apex_manifest.json",
+    key: "apex_non_updatable.android.sdv.samples.adc.key",
+    certificate: ":apex_non_updatable.android.sdv.samples.adc.certificate",
+    binaries: ["some_native_executable"],
+    native_libraries: ["some_native_library"],
+    // The sdv_core_cf target is based on vsoc_x86_64
+    compile_multilib: "64",
+    system_ext_specific: true,
+    file_contexts: "file_contexts",
+    // Optional, see prebuilt_etc below
+    prebuilts: ["apex_non_updatable.android.sdv.samples.adc.init.rc"],
+    updatable: false,
+}
+
+apex_key {
+    name: "apex_non_updatable.android.sdv.samples.adc.key",
+    public_key: "apex_non_updatable.android.sdv.samples.adc.avbpubkey",
+    private_key: "apex_non_updatable.android.sdv.samples.adc.pem",
+}
+
+android_app_certificate {
+    name: "apex_non_updatable.android.sdv.samples.adc.certificate",
+    certificate: "apex_non_updatable.android.sdv.samples.adc",
+}
+
+// Optional
+prebuilt_etc {
+    name: "apex_non_updatable.android.sdv.samples.adc.init.rc",
+    src: "init.rc",
+    installable: false,
+}
