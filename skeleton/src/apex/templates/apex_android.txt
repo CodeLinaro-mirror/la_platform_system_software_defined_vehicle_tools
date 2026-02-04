@@ -1,0 +1,37 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+apex {
+    name: "${PACKAGE}",
+    manifest: "apex_manifest.json",
+    key: "${PACKAGE}.key",
+    certificate: ":${PACKAGE}.certificate",
+    binaries: ["some_native_executable"],
+    native_libraries: ["some_native_library"],
+    // The sdv_core_cf target is based on vsoc_x86_64
+    compile_multilib: "64",
+    system_ext_specific: true,
+    file_contexts: "file_contexts",
+    // Optional, see prebuilt_etc below
+    prebuilts: ["${PACKAGE}.init.rc"],
+${UPDATABLE_SECTION}
+}
+
+apex_key {
+    name: "${PACKAGE}.key",
+    public_key: "${PACKAGE}.avbpubkey",
+    private_key: "${PACKAGE}.pem",
+}
+
+android_app_certificate {
+    name: "${PACKAGE}.certificate",
+    certificate: "${PACKAGE}",
+}
+
+// Optional
+prebuilt_etc {
+    name: "${PACKAGE}.init.rc",
+    src: "init.rc",
+    installable: false,
+}

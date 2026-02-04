@@ -1,0 +1,46 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+aidl_interface {
+    name: "aidl.android.sdv.samples.adc-aidl",
+    // Path must match the name
+    srcs: ["aidl/android/sdv/samples/adc/*.aidl"],
+    // This AIDL stays unstable until approved by the API Council
+    unstable: true,
+    backend: {
+        rust: {
+            // Uses `libbinder_rs` which uses `libbinder_ndk`
+            enabled: true,
+            apex_available: ["aidl.android.sdv.samples.adc"],
+            // OR ["//apex_available::anyapex"] for public API stubs
+        },
+        ndk: {
+            enabled: true, // uses `libbinder_ndk`
+            apex_available: ["aidl.android.sdv.samples.adc"],
+            // OR ["//apex_available::anyapex"] for public API stubs
+        },
+        java: {
+            enabled: false, // BI has no Java runtime
+        },
+        cpp: {
+            // Disabled because it uses the unstable `libbinder`.
+            // APEXes must use the stable `libbinder_ndk`.
+            enabled: false,
+        },
+    },
+}

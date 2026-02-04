@@ -1,0 +1,57 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+rust_binary_host {
+    name: "vhal_json_generator",
+    crate_name: "vhal_json_generator",
+    srcs: [
+        "src/main.rs",
+    ],
+    rustlibs: [
+        "libanyhow",
+        "libclap",
+        "libheck",
+        "libindexmap",
+        "libprotobuf",
+        "libprotobuf_json_mapping",
+        "libprotobuf_parse",
+        "libsdv_vsidl_common",
+        "libvehicle_hal_property_protos",
+        "libvsidl_v1_parser",
+        "libvsidl_v1_proto_rs",
+        "libvsidl_vhal_json_proto",
+        "libvsidlc_cli",
+    ],
+}
+
+rust_protobuf {
+    name: "libvsidl_vhal_json_proto",
+    crate_name: "vsidl_vhal_json_proto",
+    protos: ["proto/json_schema.proto"],
+    source_stem: "vsidl_vhal_json_proto",
+    host_supported: true,
+    rustlibs: [
+        "libvehicle_hal_property_protos",
+        "libprotobuf",
+        "libvsidl_v1_proto_rs",
+    ],
+    exported_include_dirs: ["proto"],
+    proto_flags: [
+        "-I external/protobuf/src",
+    ],
+}
