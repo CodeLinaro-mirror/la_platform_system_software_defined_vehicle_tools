@@ -27,13 +27,6 @@ use walkdir::{DirEntry, WalkDir};
 /// Arguments supported by the command line tool.
 #[derive(Parser, Debug, Default)]
 pub(crate) struct Cli {
-    /// Flag which indicates whether tests execution should be skipped.
-    #[arg(long = "skip-tests")]
-    pub skip_tests: bool,
-    /// Flag which indicates whether catalogs output directories should be cleared before
-    /// generation.
-    #[arg(long = "clear")]
-    pub clear: bool,
     /// Relative path to subfolder under /system/software_defined_vehicle to be used as
     /// a root folder for scanning for catalogs.
     #[arg(long = "root")]
@@ -102,7 +95,7 @@ fn main() -> Result<()> {
     println!(">>> Generating catalogs");
     for (catalog_root_path, catalog_config) in &catalogs {
         if let Some(output_path) = &catalog_config.output_path {
-            generate_mw(catalog_root_path, catalog_config, output_path, cli.clear)?;
+            generate_mw(catalog_root_path, catalog_config, output_path)?;
         }
         if let Some(output_path) = &catalog_config.prebuilts_output_path {
             generate_prebuilts(catalog_root_path, catalog_config, output_path)?;
@@ -114,32 +107,6 @@ fn main() -> Result<()> {
     build(&["droid".to_string()])?;
     println!("<<< Building image");
 
-    if cli.skip_tests {
-        println!("Skipping tests run. Regeneration completed.");
-        return Ok(());
-    }
-
-    if catalogs.iter().flat_map(|(_, config)| &config.test_targets).count() == 0 {
-        println!("No tests to run. Regeneration completed.");
-        return Ok(());
-    }
-
-    println!(">>> Preparing for test runs");
-    run_from_sdv_root("cvd", vec!["clear".to_string()])?;
-    run_from_sdv_root(
-        "cvd",
-        "create -base_instance_num=3 -vsock_guest_cid=3 -report_anonymous_usage_stats=y"
-            .split(' ')
-            .map(|str| str.to_string())
-            .collect(),
-    )?;
-    println!("<<< Preparing for test runs");
-
-    println!(">>> Running tests");
-    for (_, catalog_config) in &catalogs {
-        verify(catalog_config)?;
-    }
-    println!("<<< Running tests");
     println!("Regeneration completed.");
     Ok(())
 }
@@ -151,31 +118,8 @@ fn get_catalog_config(catalog_config_path: PathBuf) -> Catalog {
     .unwrap_or_else(|_| panic!("Failed to parse catalog config: {catalog_config_path:#?}"))
 }
 
-fn verify(catalog_config: &Catalog) -> Result<()> {
-    for test_target in &catalog_config.test_targets {
-        test(test_target)?
-    }
-    Ok(())
-}
-
-fn generate_mw(
-    catalog_path: &Path,
-    catalog_config: &Catalog,
-    output_path: &str,
-    clear: bool,
-) -> Result<()> {
+fn generate_mw(catalog_path: &Path, catalog_config: &Catalog, output_path: &str) -> Result<()> {
     let output_path = catalog_path.join(output_path);
-
-    if clear {
-        run_from_sdv_root(
-            "rm",
-            vec!["-rf".to_string(), path_as_string(&output_path.join("generated_rs"))],
-        )?;
-        run_from_sdv_root(
-            "rm",
-            vec!["-rf".to_string(), path_as_string(&output_path.join("generated_cpp"))],
-        )?;
-    }
 
     let mut generator_arguments = vec![
         "--catalog-path".to_string(),
@@ -190,6 +134,8 @@ fn generate_mw(
             path_as_string(&catalog_path.join(dependency)),
         ]);
     }
+
+    generator_arguments.extend_from_slice(&["--purge".to_string()]);
 
     if let Some(args_str) = &catalog_config.vsidlc_gen_args {
         generator_arguments.extend(args_str.split_whitespace().map(str::to_string));
@@ -230,15 +176,6 @@ fn generate_prebuilts(
 
 fn path_as_string(path: &Path) -> String {
     path.display().to_string()
-}
-
-fn test(target: &str) -> Result<()> {
-    println!(">>> Running {target} test");
-
-    run_from_sdv_root("atest", vec![target.to_string()])?;
-
-    println!("<<< Running {target} test");
-    Ok(())
 }
 
 fn build(targets: &[String]) -> Result<()> {

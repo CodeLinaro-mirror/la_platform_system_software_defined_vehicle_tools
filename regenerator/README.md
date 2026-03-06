@@ -16,7 +16,7 @@ limitations under the License.
 
 # SDV Code Regenerator
 
-This tool updates generated middleware catalogs and performs basic verification of the generated code.
+This tool updates generated middleware catalogs.
 
 ## Usage
 
@@ -44,5 +44,6 @@ Each catalog is configured using a `CATALOG_UPDATE` file located in the *root di
 
 * `output_path`: The *relative* path to the directory where the generated code should be placed. Corresponds to `vsidlc`s `--output-path` flag.
 * (repeated) `dependency_paths`: A list of paths to the directories containing the dependencies of the catalog. Corresponds to `vsidlc`s `--dependency-catalog-path` flag.
-* `test_targets`: A list of test targets that should be run to verify the generated code.
 * `vsidlc_gen_args`: A string of args forwarded to `vsildc` generator, e.g.: "--rust-formatter none --\<FEATURE_1\> --\<FEATURE_2\>".
+* `prebuilts_output_path`: The *relative* path to the directory where the generated prebuilts should be placed. Corresponds to `vsidl_rc_generator`s `--output-path` flag.
+* `prebuilts_filegroup`: The name of the filegroup containing the generated prebuilts. Corresponds to `vsidl_rc_generator`s `--filegroup` flag.
