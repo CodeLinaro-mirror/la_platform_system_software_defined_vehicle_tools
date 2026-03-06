@@ -27,14 +27,14 @@ use walkdir::{DirEntry, WalkDir};
 /// Arguments supported by the command line tool.
 #[derive(Parser, Debug, Default)]
 pub(crate) struct Cli {
-    /// Relative path to subfolder under /system/software_defined_vehicle to be used as
+    /// Relative path to subfolder under ANDROID_BUILD_TOP to be used as
     /// a root folder for scanning for catalogs.
     #[arg(long = "root")]
     pub root: Option<PathBuf>,
 }
 
 fn run_from_sdv_root(cmd: &str, args: Vec<String>) -> Result<()> {
-    let sdv_root = get_sdv_root();
+    let sdv_root = get_build_root().join("system/software_defined_vehicle");
 
     let exit_code = Command::new(cmd)
         .args(args)
@@ -52,13 +52,10 @@ fn run_from_sdv_root(cmd: &str, args: Vec<String>) -> Result<()> {
     Ok(())
 }
 
-fn get_build_root() -> String {
+fn get_build_root() -> PathBuf {
     env::var("ANDROID_BUILD_TOP")
         .expect("${ANDROID_BUILD_TOP} is missing. Was the Android target lunched?")
-}
-
-fn get_sdv_root() -> String {
-    format!("{}/system/software_defined_vehicle", get_build_root())
+        .into()
 }
 
 fn is_file(entry: &DirEntry) -> bool {
@@ -70,8 +67,7 @@ fn is_catalog_config_file(entry: &DirEntry) -> bool {
 }
 
 fn main() -> Result<()> {
-    let root_path_str = get_sdv_root();
-    let root = Path::new(&root_path_str);
+    let root = get_build_root();
     let cli = Cli::parse();
 
     let root = root.join(cli.root.unwrap_or_default());
