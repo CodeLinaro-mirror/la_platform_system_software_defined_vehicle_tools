@@ -17,8 +17,7 @@ syntax = "proto3";
 message Catalog {
   optional string output_path = 1;
   repeated string dependency_catalog_paths = 2;
-  repeated string test_targets = 3;
-  optional string prebuilts_output_path = 4;
-  optional string prebuilts_filegroup = 5;
-  optional string vsidlc_gen_args = 6;
+  optional string prebuilts_output_path = 3;
+  optional string prebuilts_filegroup = 4;
+  optional string vsidlc_gen_args = 5;
 }
