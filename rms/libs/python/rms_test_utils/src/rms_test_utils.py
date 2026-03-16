@@ -16,28 +16,46 @@
 RMS Traceability Annotations for Python.
 
 This module provides the `@rms_traces_requirement` decorator used to link
-unit tests to requirements. This is a "stub" implementation for runtime
+tests to requirements. This is a "stub" implementation for runtime
 purposes; the actual traceability data is extracted via static analysis (AST)
 by the RMS tool.
 """
 
-def rms_traces_requirement(*args, **kwargs):
+def rms_traces_requirement(*, product: str, domain: str, req_no: int, min_version: str):
     """
     Decorates a test function with requirement traceability information.
 
     Usage:
-        @rms_traces_requirement(product="SDV", domain="CORE", number=101)
+        @rms_traces_requirement(product="P", domain="D", req_no=101, min_version="1.0")
         def test_something(self):
             ...
 
     Args:
-        *args: Variable length argument list (ignored).
-        **kwargs: Arbitrary keyword arguments (e.g., product, domain, number, min_version).
-                  These are ignored at runtime but parsed by the RMS static analysis tool.
+        product: The product identifier (must be a non-empty string).
+        domain: The domain identifier (must be a non-empty string).
+        req_no: The requirement number (must be a non-negative integer).
+        min_version: The minimum version this applies to (must be a non-empty string).
+
+    Raises:
+        ValueError: If arguments have the wrong type or invalid values.
 
     Returns:
         The original function, unmodified.
     """
+
+    # Type and Value validation at decoration time (Module load time)
+    if not isinstance(product, str) or not product.strip():
+        raise ValueError("RMS Annotation Error: 'product' must be a non-empty string.")
+
+    if not isinstance(domain, str) or not domain.strip():
+        raise ValueError("RMS Annotation Error: 'domain' must be a non-empty string.")
+
+    if not isinstance(req_no, int) or req_no < 0:
+        raise ValueError("RMS Annotation Error: 'req_no' must be a non-negative integer.")
+
+    if not isinstance(min_version, str) or not min_version.strip():
+        raise ValueError("RMS Annotation Error: 'min_version' must be a non-empty string.")
+
     def decorator(func):
         # Pass-through: Return the original function immediately.
         return func
