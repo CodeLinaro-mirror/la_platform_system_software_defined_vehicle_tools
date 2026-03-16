@@ -20,18 +20,22 @@ class TestRmsTestUtils(unittest.TestCase):
     def test_decorator_is_transparent(self):
         """Verify that the decorator returns the original function unmodified."""
 
-        @rms_traces_requirement(product="P", domain="D", req_no=101, min_version="1.0")
+        @rms_traces_requirement(product="SDV", domain="CORE", number=101)
         def my_test_function():
             return "executed"
 
         # The function should run exactly as if it wasn't decorated
         self.assertEqual(my_test_function(), "executed")
 
-    def test_decorator_accepts_multiple_annotations(self):
+    def test_decorator_accepts_all_arguments(self):
         """Verify the decorator accepts optional arguments like min_version."""
 
-        @rms_traces_requirement(product="P", domain="D", req_no=102, min_version="2.0")
-        @rms_traces_requirement(product="P", domain="D", req_no=103, min_version="2.0")
+        @rms_traces_requirement(
+            product="P",
+            domain="D",
+            number=102,
+            minVersion="2.0"
+        )
         def versioned_test():
             return True
 
