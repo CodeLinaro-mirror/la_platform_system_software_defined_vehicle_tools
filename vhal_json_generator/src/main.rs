@@ -63,6 +63,7 @@ impl From<Cli> for VsidlcCommonCli {
             catalog_path: cli.catalog_path,
             output_path: cli.output_path,
             ignore: cli.ignore,
+            genrule: false,
             ..Default::default()
         }
     }
