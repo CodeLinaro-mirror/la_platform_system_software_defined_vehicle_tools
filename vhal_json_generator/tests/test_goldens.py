@@ -172,6 +172,7 @@ class GoldenTest:
     def _find_change(self, rel_filepath):
         golden_filepath = Path(self._golden_dir(), rel_filepath)
         generated_filepath = Path(self._generated_dir(), rel_filepath)
+        self._format_json(golden_filepath)
         self._format_json(generated_filepath)
 
         # Compares both files, treats missing files as empty files.
