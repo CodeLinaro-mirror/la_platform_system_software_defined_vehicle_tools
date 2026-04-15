@@ -166,6 +166,17 @@ fn generate_prebuilts(
         ]);
     }
 
+    // Forward the vsidlc version flag (--target-api).
+    if let Some(args_str) = &catalog_config.vsidlc_gen_args {
+        let args: Vec<&str> = args_str.split_whitespace().collect();
+        if let Some(index) = args.iter().position(|&arg| arg == "--target-api") {
+            if index + 1 < args.len() {
+                generator_arguments.push("--target-api".to_string());
+                generator_arguments.push(args[index + 1].to_string());
+            }
+        }
+    }
+
     run_from_sdv_root("vsidl_rc_generator", generator_arguments)?;
     Ok(())
 }
