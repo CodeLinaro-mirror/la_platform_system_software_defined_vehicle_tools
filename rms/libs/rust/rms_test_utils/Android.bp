@@ -22,7 +22,7 @@ rust_proc_macro {
     crate_name: "rms_test_utils",
     srcs: ["src/lib.rs"],
     edition: "2021",
-    visibility: ["//visibility/public"],
+    visibility: ["//visibility:public"],
 }
 
 rust_test_host {
