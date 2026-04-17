@@ -66,6 +66,18 @@ fn is_catalog_config_file(entry: &DirEntry) -> bool {
     entry.file_name().to_str().unwrap() == "CATALOG_UPDATE"
 }
 
+fn is_in_git_repo(path: &Path) -> bool {
+    Command::new("git")
+        .arg("-C")
+        .arg(path)
+        .args(["rev-parse", "--is-inside-work-tree"])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .map(|status| status.success())
+        .unwrap_or(false)
+}
+
 fn main() -> Result<()> {
     let root = get_build_root();
     let cli = Cli::parse();
@@ -82,6 +94,7 @@ fn main() -> Result<()> {
     println!("Processing catalogs under {root:?}");
     let catalogs = WalkDir::new(root)
         .into_iter()
+        .filter_entry(|e| is_in_git_repo(e.path()))
         .flatten()
         .filter(|entry| is_file(entry) && is_catalog_config_file(entry))
         .map(|entry| entry.into_path())
