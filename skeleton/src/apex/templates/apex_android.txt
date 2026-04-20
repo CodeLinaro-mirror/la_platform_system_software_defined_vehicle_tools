@@ -9,7 +9,7 @@ apex {
     certificate: ":${PACKAGE}.certificate",
     binaries: ["some_native_executable"],
     native_libraries: ["some_native_library"],
-    // The sdv_core_cf target is based on vsoc_x86_64
+    // The aosp_cf_x86_64_sdv_core target is based on vsoc_x86_64
     compile_multilib: "64",
     system_ext_specific: true,
     file_contexts: "file_contexts",

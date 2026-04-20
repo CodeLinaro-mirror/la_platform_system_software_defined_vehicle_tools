@@ -57,12 +57,12 @@ configuration, perform the following steps:
 
 ### 1) Lunch one of the sample SDV VMs
 
-The sample SDV VMs `sdv_core_cf` and `sdv_ivi_cf` both contain
+The sample SDV VMs `aosp_cf_x86_64_sdv_core` and `sdv_ivi_cf` both contain
 `vvmconfig.example` in their images. Run `lunch` for one of those two.
 
 ```
 source build/envsetup.sh
-lunch sdv_core_cf-trunk_staging-userdebug
+lunch aosp_cf_x86_64_sdv_core-trunk_staging-userdebug
 ```
 
 ### 2) Create the VMs
@@ -93,9 +93,7 @@ adb -s 0.0.0.0:6522 shell sdv_provisioning_tool
 ```
 
 The tool must return the same value for all VMs, for example:
-```
-c779a73d0595a6814ba0414a419e99ad4026ad0feb603f2ad80ee6a9e4d1adb7
-```
+`c779a73d0595a6814ba0414a419e99ad4026ad0feb603f2ad80ee6a9e4d1adb7`
 
 ### 4) Reboot VMs in SDV Boot Mode locked
 
