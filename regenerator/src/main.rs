@@ -22,7 +22,10 @@ use regenerator_proto::catalog::Catalog;
 use std::env;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::OnceLock;
 use walkdir::{DirEntry, WalkDir};
+
+static OUT_DIR: OnceLock<Option<PathBuf>> = OnceLock::new();
 
 /// Arguments supported by the command line tool.
 #[derive(Parser, Debug, Default)]
@@ -66,10 +69,20 @@ fn is_catalog_config_file(entry: &DirEntry) -> bool {
     entry.file_name().to_str().unwrap() == "CATALOG_UPDATE"
 }
 
+fn is_build_output_dir(entry: &DirEntry) -> bool {
+    let out_dir =
+        OUT_DIR.get_or_init(|| env::var_os("OUT_DIR").map(|os_str| get_build_root().join(os_str)));
+
+    out_dir.as_ref().is_some_and(|out_path| entry.path() == out_path)
+}
+
 fn is_in_git_repo(path: &Path) -> bool {
+    // If it's a file, map to its parent, otherwise fallback to the path itself
+    let dir = path.is_file().then(|| path.parent()).flatten().unwrap_or(path);
+
     Command::new("git")
         .arg("-C")
-        .arg(path)
+        .arg(dir)
         .args(["rev-parse", "--is-inside-work-tree"])
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -94,9 +107,11 @@ fn main() -> Result<()> {
     println!("Processing catalogs under {root:?}");
     let catalogs = WalkDir::new(root)
         .into_iter()
-        .filter_entry(|e| is_in_git_repo(e.path()))
+        .filter_entry(|e| !is_build_output_dir(e))
         .flatten()
-        .filter(|entry| is_file(entry) && is_catalog_config_file(entry))
+        .filter(|entry| is_in_git_repo(entry.path()))
+        .filter(is_file)
+        .filter(is_catalog_config_file)
         .map(|entry| entry.into_path())
         .map(|path| (path.parent().unwrap().to_path_buf(), get_catalog_config(path.clone())))
         .collect::<Vec<_>>();
