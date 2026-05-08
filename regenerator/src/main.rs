@@ -34,6 +34,11 @@ pub(crate) struct Cli {
     /// a root folder for scanning for catalogs.
     #[arg(long = "root")]
     pub root: Option<PathBuf>,
+
+    /// Do not attempt to build the tooling required by regeneration process.
+    /// Makes regeneration faster. User should ensure tools exist and up to date.
+    #[arg(long = "skip_build")]
+    pub skip_build: bool,
 }
 
 fn run_from_sdv_root(cmd: &str, args: Vec<String>) -> Result<()> {
@@ -97,11 +102,13 @@ fn main() -> Result<()> {
 
     let root = root.join(cli.root.unwrap_or_default());
 
-    if let Err(e) = build(&["vsidlc".to_string()]) {
-        println!("WARNING: {:#}", e);
-    }
-    if let Err(e) = build(&["vsidl_rc_generator".to_string()]) {
-        println!("WARNING: {:#}", e);
+    if !cli.skip_build {
+        if let Err(e) = build(&["vsidlc".to_string()]) {
+            println!("WARNING: {:#}", e);
+        }
+        if let Err(e) = build(&["vsidl_rc_generator".to_string()]) {
+            println!("WARNING: {:#}", e);
+        }
     }
 
     println!("Processing catalogs under {root:?}");
@@ -109,9 +116,9 @@ fn main() -> Result<()> {
         .into_iter()
         .filter_entry(|e| !is_build_output_dir(e))
         .flatten()
-        .filter(|entry| is_in_git_repo(entry.path()))
-        .filter(is_file)
         .filter(is_catalog_config_file)
+        .filter(is_file)
+        .filter(|entry| is_in_git_repo(entry.path()))
         .map(|entry| entry.into_path())
         .map(|path| (path.parent().unwrap().to_path_buf(), get_catalog_config(path.clone())))
         .collect::<Vec<_>>();
