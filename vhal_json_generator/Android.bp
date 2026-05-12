@@ -37,6 +37,7 @@ rust_binary_host {
         "libvsidl_vhal_json_proto",
         "libvsidlc_cli",
     ],
+    host_cross_supported: false,
 }
 
 rust_protobuf {

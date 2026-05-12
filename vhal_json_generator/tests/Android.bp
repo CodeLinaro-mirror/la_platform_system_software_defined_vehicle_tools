@@ -36,4 +36,5 @@ python_test_host {
     test_suites: [
         "automotive-sdv-tests",
     ],
+    host_cross_supported: false,
 }
