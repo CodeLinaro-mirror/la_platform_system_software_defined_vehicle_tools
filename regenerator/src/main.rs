@@ -15,7 +15,7 @@
 //! Script that updates generated middleware catalogs and performs basic verification of
 //! the generated code.
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use clap::Parser;
 use protobuf::text_format;
 use regenerator_proto::catalog::Catalog;
@@ -134,9 +134,11 @@ fn main() -> Result<()> {
     }
     println!("<<< Generating catalogs");
 
-    println!(">>> Building image");
-    build(&["droid".to_string()])?;
-    println!("<<< Building image");
+    if !cli.skip_build {
+        println!(">>> Building image");
+        build(&["droid".to_string()])?;
+        println!("<<< Building image");
+    }
 
     println!("Regeneration completed.");
     Ok(())
