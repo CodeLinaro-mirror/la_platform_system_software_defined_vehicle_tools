@@ -15,7 +15,7 @@
 //! Script that updates generated middleware catalogs and performs basic verification of
 //! the generated code.
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use clap::Parser;
 use protobuf::text_format;
 use regenerator_proto::catalog::Catalog;
@@ -97,6 +97,7 @@ fn is_in_git_repo(path: &Path) -> bool {
 }
 
 fn main() -> Result<()> {
+    eprintln!("WARNING: regenerator is deprecated. Use 'vsidlc -r' instead.");
     let root = get_build_root();
     let cli = Cli::parse();
 
