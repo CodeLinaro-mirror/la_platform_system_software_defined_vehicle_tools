@@ -97,6 +97,7 @@ fn is_in_git_repo(path: &Path) -> bool {
 }
 
 fn main() -> Result<()> {
+    eprintln!("WARNING: regenerator is deprecated. Use 'vsidlc -r' instead.");
     let root = get_build_root();
     let cli = Cli::parse();
 
