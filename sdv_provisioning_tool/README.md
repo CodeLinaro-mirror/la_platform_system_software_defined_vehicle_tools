@@ -135,4 +135,4 @@ Mesh is complete
 *   [Mesh Status and Provisioning](https://docs.partner.android.com/automotive/sdv/workstreams/core/vm-attestation/provisioning)
 *   [SDV Profile for DICE](https://docs.partner.android.com/automotive/sdv/workstreams/core/vm-attestation/dice-profile)
 
-[vvmconfig.example]: /system/software_defined_vehicle/core_services/samples/vvmconfig_generator/README.md
+[vvmconfig.example]: /system/software_defined_vehicle/samples/vvmconfig_generator/README.md
