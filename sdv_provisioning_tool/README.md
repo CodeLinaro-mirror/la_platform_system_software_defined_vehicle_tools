@@ -72,13 +72,13 @@ the vvmconfig must exist and be reachable to each other.
 
 ```
 sdv-cf create --blank --boot_mode=unlocked --instance_name=instance1
-sdv-avb-lock 0.0.0.0:6520
+sdv-avb-lock 127.0.0.1:6520
 
 sdv-cf create --blank --boot_mode=unlocked --instance_name=instance2
-sdv-avb-lock 0.0.0.0:6521
+sdv-avb-lock 127.0.0.1:6521
 
 sdv-cf create --blank --boot_mode=unlocked --instance_name=instance3
-sdv-avb-lock 0.0.0.0:6522
+sdv-avb-lock 127.0.0.1:6522
 ```
 
 ### 3) Perform the provisioning
@@ -87,9 +87,9 @@ Call the `sdv_provisioning_tool` to generate the `/vvmtruststore/uds_pubs` file
 on each VM. This tool returns the corresponding VVMFactoryTrust.
 
 ```
-adb -s 0.0.0.0:6520 shell sdv_provisioning_tool
-adb -s 0.0.0.0:6521 shell sdv_provisioning_tool
-adb -s 0.0.0.0:6522 shell sdv_provisioning_tool
+adb -s 127.0.0.1:6520 shell sdv_provisioning_tool
+adb -s 127.0.0.1:6521 shell sdv_provisioning_tool
+adb -s 127.0.0.1:6522 shell sdv_provisioning_tool
 ```
 
 The tool must return the same value for all VMs, for example:
@@ -119,9 +119,9 @@ To ensure the provisioning was indeed successful, meaning that all VMs are
 reachable in the newly established secure mesh, run the following commands:
 
 ```
-adb -s 0.0.0.0:6520 shell sdv_provisioning_tool --verbose mesh-complete
-adb -s 0.0.0.0:6521 shell sdv_provisioning_tool --verbose mesh-complete
-adb -s 0.0.0.0:6522 shell sdv_provisioning_tool --verbose mesh-complete
+adb -s 127.0.0.1:6520 shell sdv_provisioning_tool --verbose mesh-complete
+adb -s 127.0.0.1:6521 shell sdv_provisioning_tool --verbose mesh-complete
+adb -s 127.0.0.1:6522 shell sdv_provisioning_tool --verbose mesh-complete
 ```
 
 All three VMs should output:
